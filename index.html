@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Structures — Interactive MCQ Quiz</title>
+  <meta name="description" content="120 Data Structures and Algorithms MCQ questions covering Stacks, Queues, Arrays, Linked Lists, and Complexity Analysis. Built for exam prep.">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════ SPLASH SCREEN ══════════ -->
+<div id="splash">
+  <button class="theme-toggle" onclick="toggleTheme()" style="position:absolute;top:1.5rem;right:1.5rem;z-index:1000;">☀️ Light Mode</button>
+
+  <div class="splash-tag">CSM · Data Structures & Algorithms</div>
+  <h1>DSA Master<br>Quiz</h1>
+  <p>120 carefully crafted MCQs across Stacks, Queues, Arrays, Linked Lists & Complexity. Built to help you ace your exam.</p>
+
+  <div class="splash-stats">
+    <div class="stat-box"><span class="stat-num">120</span><span class="stat-label">Questions</span></div>
+    <div class="stat-box"><span class="stat-num">6</span><span class="stat-label">Topics</span></div>
+    <div class="stat-box"><span class="stat-num">5</span><span class="stat-label">Options Each</span></div>
+  </div>
+
+  <button id="resume-btn" class="btn-start" style="display:none;width:100%;max-width:440px;margin-bottom:1rem;background:var(--correct);color:#000;" onclick="resumeQuiz()">Resume Saved Quiz 💾</button>
+  <button id="history-btn" class="btn-start" style="width:100%;max-width:440px;margin-bottom:1.5rem;border:1px solid var(--accent);background:rgba(124,92,252,0.08);color:var(--accent);font-size:0.9rem;" onclick="showHistory()">View Past Scores 📈</button>
+
+  <div class="splash-options">
+    <div class="option-row selected" onclick="selectMode(this,'all')">
+      <input type="radio" name="mode" id="m-all" checked> <label for="m-all">🎯 Full Quiz — All 120 Questions</label>
+    </div>
+    <div class="option-row" onclick="selectMode(this,'topic')">
+      <input type="radio" name="mode" id="m-topic"> <label for="m-topic">📘 Topic Based</label>
+    </div>
+    <div id="topic-selector-container" style="display:none;">
+      <select id="topic-select">
+        <option value="stacks">📚 Stacks</option>
+        <option value="queues">🔄 Queues</option>
+        <option value="arrays">🧮 Arrays & Memory</option>
+        <option value="linked">🔗 Linked Lists</option>
+        <option value="complexity">⚡ Complexity</option>
+        <option value="general">📖 General</option>
+      </select>
+    </div>
+    <div class="option-row" onclick="selectMode(this,'random20')">
+      <input type="radio" name="mode" id="m-r20"> <label for="m-r20">🎲 Random 20 Questions</label>
+    </div>
+  </div>
+
+  <button class="btn-start" onclick="startQuiz()">Start Quiz →</button>
+</div>
+
+<!-- ══════════ QUIZ SCREEN ══════════ -->
+<div id="quiz">
+  <div class="quiz-header">
+    <div style="display:flex;justify-content:space-between;align-items:center;width:100%;margin-bottom:0.6rem;">
+      <div class="quiz-title">DSA Quiz</div>
+      <div style="display:flex;gap:0.5rem;align-items:center;">
+        <div class="score-badge">Score: <span id="live-score">0</span> / <span id="live-total">0</span></div>
+        <button class="theme-toggle" onclick="toggleTheme()">☀️ Light Mode</button>
+      </div>
+    </div>
+    <div class="progress-wrap" style="width:100%;max-width:100%;">
+      <div class="progress-label" id="prog-label">Question 1 of 120</div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+    </div>
+  </div>
+  <div class="q-container" id="q-container"></div>
+</div>
+
+<!-- ══════════ RESULTS SCREEN ══════════ -->
+<div id="results">
+  <div class="results-inner">
+    <div class="splash-tag">Quiz Complete</div>
+    <h2>Your Result</h2>
+    <div class="big-score" id="pct-score">0%</div>
+    <div class="grade-band" id="grade-label"></div>
+    <div class="result-stats">
+      <div class="r-stat"><span class="r-stat-num r-correct" id="r-correct">0</span><span class="r-stat-label">Correct</span></div>
+      <div class="r-stat"><span class="r-stat-num r-wrong" id="r-wrong">0</span><span class="r-stat-label">Wrong</span></div>
+      <div class="r-stat"><span class="r-stat-num r-skip" id="r-skip">0</span><span class="r-stat-label">Skipped</span></div>
+    </div>
+    <div>
+      <button class="review-btn" onclick="showReview()">📋 Review Answers</button>
+      <button class="restart-btn" onclick="goHome()">↩ Restart</button>
+    </div>
+    <div class="review-list" id="review-list"></div>
+  </div>
+</div>
+
+<!-- ══════════ HISTORY SCREEN ══════════ -->
+<div id="history">
+  <div class="history-container">
+    <h2>Past Scores History 📈</h2>
+    <div id="history-list"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;">
+      <button class="nav-btn primary" onclick="closeHistory()">← Back to Home</button>
+      <button class="nav-btn" style="background:var(--wrong);color:#fff;border:none;" onclick="clearHistory()">Clear History 🗑️</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
